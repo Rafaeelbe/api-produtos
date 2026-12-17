@@ -21,12 +21,24 @@ public class ProdutoController {
     public Produto criarProduto(@RequestBody Produto produto){
        return produtoService.criarProduto(produto);
 
-
    }
+
+
    @ResponseStatus (HttpStatus.OK)
    @GetMapping("/produtos")
    public List<Produto> listarProduto(){
        return produtoService.listarProdutos();
+   }
+
+   @ResponseStatus (HttpStatus.OK)
+   @GetMapping("/produtos/{id}")
+   public ResponseEntity<Produto> buscarProdutoPorId(@PathVariable Long id) {
+       Produto produto = produtoService.buscarProdutoPorId(id);
+       if (produto != null) {
+           return ResponseEntity.ok(produto);
+       }
+
+       return ResponseEntity.notFound().build();
    }
 
    @PutMapping("/produtos/{id}")

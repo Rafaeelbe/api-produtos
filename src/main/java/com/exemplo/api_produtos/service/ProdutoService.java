@@ -19,6 +19,10 @@ public class ProdutoService {
         return produtoRepository.findAll();
     }
 
+    public Produto buscarProdutoPorId(Long id){
+        return produtoRepository.findById(id).orElse(null);
+    }
+
     public Produto criarProduto(Produto produto){
        return produtoRepository.save(produto);
 
